@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798299002314,
+  "timestamp": 1798302000010,
   "index": "/sr-traffic/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/sr-traffic/favicon.ico",
         "/sr-traffic/index.html",
-        "/sr-traffic/main.b1260b38c0a8253b.js",
+        "/sr-traffic/main.2c990b1157d52dbe.js",
         "/sr-traffic/manifest.webmanifest",
         "/sr-traffic/polyfills.444e95010c14c05b.js",
         "/sr-traffic/runtime.976104f4bd4b1e65.js",
@@ -61,8 +61,8 @@
     "/sr-traffic/assets/marker_blue.png": "d037573af2e756305b831b4d62c094aa38cddece",
     "/sr-traffic/assets/user.png": "82fae2c01642184e680e2e0229f3969da1cdfea2",
     "/sr-traffic/favicon.ico": "e2bc4043acada63d7ad28b5a869d1357222b6cd3",
-    "/sr-traffic/index.html": "44ead2b78d4606336fb86c2172884bb92fd0a3b8",
-    "/sr-traffic/main.b1260b38c0a8253b.js": "232d51471a462bdf09d6c1d4e7da90722a84d3c7",
+    "/sr-traffic/index.html": "ad8f42881bb46774e1bbb604b7d8460d5bf19b40",
+    "/sr-traffic/main.2c990b1157d52dbe.js": "aff7ad4a9648f70c6c853001736115e131daaa0e",
     "/sr-traffic/manifest.webmanifest": "3ab786464167e6b0b33f796f2801949ffe43d169",
     "/sr-traffic/polyfills.444e95010c14c05b.js": "b059ea17b024a5173fbd86e4b9a62c841d93e710",
     "/sr-traffic/primeicons.0112589c5695a9ed.ttf": "ceeb46d594fde5cc507cdf8b70e38e78fe47653c",
