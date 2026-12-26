@@ -8,8 +8,8 @@
                 </button>
             </div>
             <div class="p-col-12 p-md-6 p-lg-4 center area-dd">
-                <p-dropdown (onChange)="onAreaChanged($event)" [disabled]="isLoading" [(ngModel)]="selectedArea"
-                    [options]="areaOptions" placeholder="Välj område"></p-dropdown>
+                <p-select (onChange)="onAreaChanged($event)" [disabled]="isLoading" [(ngModel)]="selectedArea"
+                    [options]="areaOptions" placeholder="Välj område"></p-select>
             </div>
             <div class="p-col-12 p-md-12 p-lg-4">
                 <button pButton class="sr-button-wide" [disabled]="selectedArea === undefined" (click)="onRefresh()"
@@ -40,73 +40,76 @@
 <ng-template #sortfilt>
     <div class="sortfilt-ctn">
         <p-accordion>
-            <p-accordionTab header="Sortering & filtrering">
-                <div class="search-ctn">
-                    <div class="p-input-icon-left">
-                        <i class="pi pi-search"></i>
-                        <input type="text" pInputText placeholder="Sök" [(ngModel)]="keyword" />
-                    </div>
-                    <span class="clear-btn">
-                        <button pButton (click)="onClear()" [disabled]="isLoading" iconPos="right" label="Töm"></button>
-                    </span>
+            <p-accordion-panel value="filters">
+                <p-accordion-header>Sortering & filtrering</p-accordion-header>
+                <p-accordion-content>
+                    <div class="search-ctn">
+                        <div class="p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input type="text" pInputText placeholder="Sök" [(ngModel)]="keyword" />
+                        </div>
+                        <span class="clear-btn">
+                            <button pButton (click)="onClear()" [disabled]="isLoading" iconPos="right" label="Töm"></button>
+                        </span>
 
-                </div>
+                    </div>
 
-                <div class="p-grid" styleClass="sortfilt-content">
-                    <div class="p-col-6">
-                        <div class="sort-filt-label">
-                            Sortering
+                    <div class="p-grid" styleClass="sortfilt-content">
+                        <div class="p-col-6">
+                            <div class="sort-filt-label">
+                                Sortering
+                            </div>
+                            <div class="p-field-radiobutton">
+                                <p-radioButton (onClick)="onSortOrderChanged()" value="1" [(ngModel)]="sortOrder"
+                                    label="Högst prioritet"></p-radioButton>
+                            </div>
+                            <div class="p-field-radiobutton">
+                                <p-radioButton (onClick)="onSortOrderChanged()" value="3" [(ngModel)]="sortOrder"
+                                    label="Senaste">
+                                </p-radioButton>
+                            </div>
+                            <div class="p-field-radiobutton">
+                                <p-radioButton (onClick)="onSortOrderChanged()" value="2" [(ngModel)]="sortOrder"
+                                    label="Närmast" [disabled]="!position.lat"></p-radioButton>
+                            </div>
                         </div>
-                        <div class="p-field-radiobutton">
-                            <p-radioButton (onClick)="onSortOrderChanged()" value="1" [(ngModel)]="sortOrder"
-                                label="Högst prioritet"></p-radioButton>
-                        </div>
-                        <div class="p-field-radiobutton">
-                            <p-radioButton (onClick)="onSortOrderChanged()" value="3" [(ngModel)]="sortOrder"
-                                label="Senaste">
-                            </p-radioButton>
-                        </div>
-                        <div class="p-field-radiobutton">
-                            <p-radioButton (onClick)="onSortOrderChanged()" value="2" [(ngModel)]="sortOrder"
-                                label="Närmast" [disabled]="!position.lat"></p-radioButton>
+                        <div class="p-col-6">
+                            <div class="sort-filt-label">
+                                Filtrering
+                            </div>
+                            <div class="p-field-checkbox">
+                                <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showTodayOnly" binary="true"
+                                    label="Publicerad idag"></p-checkbox>
+                            </div>
+                            <div class="p-field-checkbox">
+                                <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showTrafficIncidentsOnly"
+                                    binary="true" label="Endast olyckor">
+                                </p-checkbox>
+                            </div>
+                            <div class="p-field-checkbox">
+                                <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.includeSubcategoryRoadwork"
+                                    binary="true" label="Visa vägarbeten">
+                                </p-checkbox>
+                            </div>
+                            <div class="p-field-checkbox">
+                                <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showPublicTransportOnly"
+                                    binary="true" label="Endast kollektivtrafik">
+                                </p-checkbox>
+                            </div>
+                            <div class="p-field-checkbox">
+                                <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showRoadTrafficOnly"
+                                    binary="true" label="Visa endast vägtrafik">
+                                </p-checkbox>
+                            </div>
+                            <div class="p-field-checkbox">
+                                <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="showOnlyWithinRadius" binary="true"
+                                    label="Inom 100km radie" [disabled]="!position.lat">
+                                </p-checkbox>
+                            </div>
                         </div>
                     </div>
-                    <div class="p-col-6">
-                        <div class="sort-filt-label">
-                            Filtrering
-                        </div>
-                        <div class="p-field-checkbox">
-                            <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showTodayOnly" binary="true"
-                                label="Publicerad idag"></p-checkbox>
-                        </div>
-                        <div class="p-field-checkbox">
-                            <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showTrafficIncidentsOnly"
-                                binary="true" label="Endast olyckor">
-                            </p-checkbox>
-                        </div>
-                        <div class="p-field-checkbox">
-                            <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.includeSubcategoryRoadwork"
-                                binary="true" label="Visa vägarbeten">
-                            </p-checkbox>
-                        </div>
-                        <div class="p-field-checkbox">
-                            <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showPublicTransportOnly"
-                                binary="true" label="Endast kollektivtrafik">
-                            </p-checkbox>
-                        </div>
-                        <div class="p-field-checkbox">
-                            <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="settings.showRoadTrafficOnly"
-                                binary="true" label="Visa endast vägtrafik">
-                            </p-checkbox>
-                        </div>
-                        <div class="p-field-checkbox">
-                            <p-checkbox (onChange)="onCheckChanged()" [(ngModel)]="showOnlyWithinRadius" binary="true"
-                                label="Inom 100km radie" [disabled]="!position.lat">
-                            </p-checkbox>
-                        </div>
-                    </div>
-                </div>
-            </p-accordionTab>
+                </p-accordion-content>
+            </p-accordion-panel>
         </p-accordion>
     </div>
 </ng-template>

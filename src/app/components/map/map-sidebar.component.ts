@@ -9,7 +9,8 @@ import { MessageBrokerService } from 'src/app/services/message-broker.service';
 
 @Component({
     selector: 'app-map-sidebar',
-    templateUrl: './map-sidebar.component.html'
+    templateUrl: './map-sidebar.component.html',
+    standalone: false
 })
 export class MapSidebarComponent implements OnInit, OnDestroy {
     private unsubscribe$ = new Subject();

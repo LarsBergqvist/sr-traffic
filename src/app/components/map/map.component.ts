@@ -18,7 +18,8 @@ import { setupMarkerClickHandler, styleMarker, styleUser } from './map-functions
 @Component({
     selector: 'app-map',
     templateUrl: './map.component.html',
-    styleUrls: ['./map.component.scss']
+    styleUrls: ['./map.component.scss'],
+    standalone: false
 })
 export class MapComponent implements AfterViewInit, OnDestroy {
     map: Map;

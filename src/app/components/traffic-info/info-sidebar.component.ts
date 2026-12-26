@@ -8,7 +8,8 @@ import { TrafficMessageViewModel } from 'src/app/view-models/traffic-message-vm'
 
 @Component({
     selector: 'app-info-sidebar',
-    templateUrl: './info-sidebar.component.html'
+    templateUrl: './info-sidebar.component.html',
+    standalone: false
 })
 export class InfoSideBarComponent implements OnInit, OnDestroy {
     private unsubscribe$ = new Subject();

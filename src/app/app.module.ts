@@ -6,18 +6,20 @@ import { AppComponent } from './app.component';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ToolbarModule } from 'primeng/toolbar';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { SidebarModule } from 'primeng/sidebar';
+import { DrawerModule } from 'primeng/drawer';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
 import { ToastModule } from 'primeng/toast';
 import { ButtonModule } from 'primeng/button';
 import { AccordionModule } from 'primeng/accordion';
 import { MessageService } from 'primeng/api';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
 import { TranslatePipe } from './translations/translate.pipe';
 import { HttpInterceptorService } from './services/http-interceptor.service';
 import { LoggingService } from './services/logging.service';
 import { MessageBrokerService } from './services/message-broker.service';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { InputTextModule } from 'primeng/inputtext';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TrafficMessagesComponent } from './components/traffic-info/traffic-messages.component';
@@ -41,10 +43,10 @@ import { InfoSideBarComponent } from './components/traffic-info/info-sidebar.com
         AppRoutingModule,
         ToolbarModule,
         BrowserAnimationsModule,
-        SidebarModule,
+        DrawerModule,
         ToastModule,
         ButtonModule,
-        DropdownModule,
+        SelectModule,
         FormsModule,
         InputTextModule,
         CheckboxModule,
@@ -61,6 +63,7 @@ import { InfoSideBarComponent } from './components/traffic-info/info-sidebar.com
             multi: true,
             deps: [MessageBrokerService, LoggingService]
         },
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withInterceptorsFromDi()),
+        providePrimeNG({ theme: { preset: Aura } })
     ] })
 export class AppModule {}
