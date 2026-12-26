@@ -7,7 +7,8 @@ import { TrafficMessageViewModel } from 'src/app/view-models/traffic-message-vm'
 @Component({
     selector: 'app-info-card',
     templateUrl: './info-card.component.html',
-    styleUrls: ['./info-card.component.scss']
+    styleUrls: ['./info-card.component.scss'],
+    standalone: false
 })
 export class InfoCardComponent implements OnInit {
     @Input() message: TrafficMessageViewModel;

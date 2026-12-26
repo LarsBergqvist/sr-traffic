@@ -28,7 +28,8 @@ class AppSettings {
 @Component({
     selector: 'app-messages',
     templateUrl: './traffic-messages.component.html',
-    styleUrls: ['./traffic-messages.component.scss']
+    styleUrls: ['./traffic-messages.component.scss'],
+    standalone: false
 })
 export class TrafficMessagesComponent implements OnInit {
     settings: AppSettings = {

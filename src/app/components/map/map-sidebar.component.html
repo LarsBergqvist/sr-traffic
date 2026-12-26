@@ -1,4 +1,4 @@
-<p-sidebar *ngIf="isVisible" [(visible)]="isVisible" position="right" styleClass="sr-sidebar" [showCloseIcon]="false">
+<p-drawer *ngIf="isVisible" [(visible)]="isVisible" position="right" styleClass="sr-sidebar" [showCloseIcon]="false">
 
     <div class="details-header-text">
         <i (click)="close()" class="pi pi-chevron-left close-button clickable"></i>
@@ -11,5 +11,5 @@
     </div>
     <hr>
     <app-map (onMarkerClicked)="onMapMarkerClicked($event)"></app-map>
-</p-sidebar>
+</p-drawer>
 <app-info-sidebar></app-info-sidebar>
